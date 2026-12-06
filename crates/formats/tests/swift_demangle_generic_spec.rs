@@ -7,6 +7,11 @@ fn dm(symbol: &str) -> String {
 }
 
 #[test]
+fn generic_specialization_serialized_q5_decode() {
+    assert_eq!(dm("_$sSa5countSivgs5UInt8V_Tgq5"), "generic specialization <serialized, Swift.UInt8> of Swift.Array.count.getter : Swift.Int");
+}
+
+#[test]
 fn generic_specialization_symbols_from_the_corpus_decode() {
     assert_eq!(dm("_$sSa5countSivgs5UInt8V_Tg5"), "generic specialization <Swift.UInt8> of Swift.Array.count.getter : Swift.Int");
     assert_eq!(dm("_$sSa15reserveCapacityyySiFSf_Tg5"), "generic specialization <Swift.Float> of Swift.Array.reserveCapacity(Swift.Int) -> ()");
@@ -72,4 +77,10 @@ fn generic_specialization_multiple_type_arguments_decode() {
         dm("_$sSDyq_Sgxcis10Foundation14URLResourceKeyV_ypTg5"),
         "generic specialization <Foundation.URLResourceKey, Any> of Swift.Dictionary.subscript.setter : (A) -> B?"
     );
+}
+
+#[test]
+fn generic_not_re_abstracted_specialization_g_kind_decodes() {
+    assert_eq!(dm("_$s4main3fooyxxFSi_TG5"), "generic not re-abstracted specialization <Swift.Int> of main.foo(A) -> A");
+    assert_eq!(dm("_$s4main3fooyxxFSi_TG5TA"), "partial apply forwarder for generic not re-abstracted specialization <Swift.Int> of main.foo(A) -> A");
 }

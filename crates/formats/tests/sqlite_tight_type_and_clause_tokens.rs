@@ -324,7 +324,12 @@ fn negated_blob_defaults_keep_whole_reals_past_2_pow_51() {
         "c15 TEXT DEFAULT (-X'32323531373939383133363835323438'), ",
         "c16 BLOB DEFAULT -X'323235313739393831333638353234382E30', ",
         "c17 NUMERIC DEFAULT -X'323235313739393831333638353234382E30', ",
-        "c18 TEXT DEFAULT -X'323235313739393831333638353234382E30')"
+        "c18 TEXT DEFAULT -X'323235313739393831333638353234382E30', ",
+        // An INT column has NUMERIC affinity, so its whole REAL past 2^51 is an INTEGER too.
+        "c19 INT DEFAULT (-X'323235313739393831333638353234382E30'), ",
+        // -2^63 stays a REAL even though it would fit: SQLite converts only strictly inside 64 bits.
+        "c20 NUMERIC DEFAULT (-X'39323233333732303336383534373735383038'), ",
+        "c21 INT DEFAULT (-X'393232333337323033363835343737353830382E30'))"
     );
     let bytes = table_db(sql, &[(1, vec![Val::Null])]);
     let page = SqliteDb::parse(&bytes).expect("valid sqlite fixture").read_rows(2, 0, 10);
@@ -349,6 +354,9 @@ fn negated_blob_defaults_keep_whole_reals_past_2_pow_51() {
             CellValue::Real(-2251799813685248.0),
             CellValue::Int(-2251799813685248),
             text("-2.25179981368525e+15"),
+            CellValue::Int(-2251799813685248),
+            CellValue::Real(-9223372036854775808.0),
+            CellValue::Real(-9223372036854775808.0),
         ]
     );
     assert!(page.notes.is_empty(), "{:?}", page.notes);
